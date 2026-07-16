@@ -9,9 +9,13 @@ node_modules/
 
 # Build
 dist/
+types/
 dist-tsconfig-node/
 build/
 *.tsbuildinfo
+
+# npm pack 产物
+*.tgz
 
 # Env
 .env

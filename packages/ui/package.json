@@ -1,8 +1,28 @@
 {
-  "name": "@debug-mate/ui",
+  "name": "@debug-mate/client-ui",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Debug Mate — 简约调试控制面板（零框架，纯原生）",
+  "author": "TaroXin",
+  "license": "MIT",
+  "homepage": "https://github.com/TaroXin/debug-mate-client#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TaroXin/debug-mate-client.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/TaroXin/debug-mate-client/issues"
+  },
+  "keywords": [
+    "debug",
+    "devtools",
+    "debug-panel",
+    "dev-settings",
+    "shadow-dom",
+    "vanilla",
+    "framework-agnostic"
+  ],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -16,8 +36,15 @@
   "types": "./types/index.d.ts",
   "files": [
     "dist",
-    "types"
+    "types",
+    "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "vite",
     "dev:lib": "vite build --watch",
@@ -26,7 +53,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview",
-    "clean": "rm -rf dist types"
+    "clean": "rm -rf dist types",
+    "prepublishOnly": "pnpm run clean && pnpm run test && pnpm run build"
   },
   "devDependencies": {
     "jsdom": "^25.0.0",
