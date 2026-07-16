@@ -1,0 +1,28 @@
+{
+  "name": "debug-mate-client",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "description": "Debug Mate Client monorepo",
+  "license": "MIT",
+  "keywords": [],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "pnpm run dev:vue",
+    "dev:vue": "pnpm --filter @debug-mate/playground-vue run dev",
+    "dev:react": "pnpm --filter @debug-mate/playground-react run dev",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "clean": "pnpm -r run clean"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^4.0.0",
+    "eslint": "^9.15.0",
+    "reset-css": "^5.0.0"
+  }
+}
