@@ -1,7 +1,7 @@
 {
   "name": "@debug-mate/client-ui",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Debug Mate — 简约调试控制面板（零框架，纯原生）",
   "author": "TaroXin",
   "license": "MIT",
