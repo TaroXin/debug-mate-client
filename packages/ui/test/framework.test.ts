@@ -107,6 +107,29 @@ describe('框架集成', () => {
       input.dispatchEvent(new Event('input'))
       expect(ref.value).toBe('99')
     })
+
+    it('刷新后 need() 用持久化值回放 onChange，业务状态回显', () => {
+      // 第一次：声明并改值，持久化到 localStorage
+      DevSettings.need('vue-accent', { initialValue: '#0ea5e9' })
+      DevSettings.set('vue-accent', '#ff0000')
+
+      // 模拟刷新：清空内存态（localStorage 保留），业务 ref 回到 initialValue
+      DevSettings.reset()
+      const ref = { value: '#0ea5e9' }
+
+      // 重新声明：应立即用持久化值 #ff0000 回放 onChange
+      DevSettings.need('vue-accent', {
+        initialValue: '#0ea5e9',
+        onChange: v => (ref.value = v),
+      })
+      expect(ref.value).toBe('#ff0000')
+    })
+
+    it('无持久化时 need() 不回放 onChange（避免无谓触发）', () => {
+      const onChange = vi.fn()
+      DevSettings.need('vue-fresh', { initialValue: 7, onChange })
+      expect(onChange).not.toHaveBeenCalled()
+    })
   })
 
   it('跨框架共享同一份状态：React 写入，Vue 读取', () => {

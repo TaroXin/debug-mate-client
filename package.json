@@ -11,9 +11,10 @@
     "node": ">=18"
   },
   "scripts": {
-    "dev": "pnpm run dev:vue",
+    "dev": "pnpm run dev:workbench",
     "dev:vue": "pnpm --filter @debug-mate/playground-vue run dev",
     "dev:react": "pnpm --filter @debug-mate/playground-react run dev",
+    "dev:workbench": "NO_OPEN=1 pnpm --parallel --filter @debug-mate/playground-workbench --filter @debug-mate/playground-vue --filter @debug-mate/playground-react run dev",
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
     "lint": "eslint .",

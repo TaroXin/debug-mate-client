@@ -34,7 +34,7 @@ export declare class Store {
     private notifyGlobal;
     /** 按 group + order + seq 稳定排序，返回所有字段。 */
     list(): FieldEntry[];
-    /** 清空存储（主要用于测试）。 */
+    /** 清空存储并恢复默认配置（主要用于测试 / 热重载隔离）。 */
     reset(): void;
 }
 export {};

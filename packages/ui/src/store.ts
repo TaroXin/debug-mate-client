@@ -12,6 +12,9 @@ export interface FieldEntry {
 
 type GlobalListener = () => void
 
+/** localStorage 键名默认前缀 */
+const DEFAULT_STORAGE_PREFIX = '__debug_mate__'
+
 /**
  * 变量存储：负责保存所有 need() 声明的字段、值、订阅关系与持久化。
  * 与 UI 完全解耦，便于单测。
@@ -22,7 +25,7 @@ export class Store {
   private seq = 0
 
   persist = true
-  storagePrefix = '__debug_mate__'
+  storagePrefix = DEFAULT_STORAGE_PREFIX
 
   private storageKey(key: string): string {
     return `${this.storagePrefix}${key}`
@@ -139,10 +142,13 @@ export class Store {
     })
   }
 
-  /** 清空存储（主要用于测试）。 */
+  /** 清空存储并恢复默认配置（主要用于测试 / 热重载隔离）。 */
   reset(): void {
     this.fields.clear()
     this.globalListeners.clear()
     this.seq = 0
+    // 一并恢复配置默认值，避免上一次 mount({ persist: false }) 等设置泄漏到下一轮
+    this.persist = true
+    this.storagePrefix = DEFAULT_STORAGE_PREFIX
   }
 }

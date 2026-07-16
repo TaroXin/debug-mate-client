@@ -41,9 +41,14 @@ class DevSettingsImpl {
    * 返回一个响应式句柄，可 get/set/subscribe。
    */
   need<T = any>(key: string, config: FieldConfig<T> = {}): FieldHandle<T> {
-    this.store.define(key, config)
-    if (config.onChange)
+    const entry = this.store.define(key, config)
+    if (config.onChange) {
       this.store.subscribe(key, config.onChange)
+      // 若声明时的当前值来自持久化（刷新后与 initialValue 不同），主动回放一次
+      // onChange，让业务侧状态（如 Vue ref / React state）立即回显持久化的值。
+      if (!Object.is(entry.value, config.initialValue))
+        config.onChange(entry.value as T)
+    }
 
     const store = this.store
     return {

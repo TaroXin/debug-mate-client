@@ -1,5 +1,6 @@
-import { DevSettings } from '@debug-mate/ui'
-import { useEffect, useState } from 'react'
+import { DevSettings } from '@debug-mate/client-ui'
+import { useEffect, useRef, useState } from 'react'
+import { onQuintupleClick } from './secret-tap'
 import './app.css'
 
 export function App() {
@@ -7,6 +8,8 @@ export function App() {
   const [interval, setInterval] = useState(60 * 15)
   const [enabled, setEnabled] = useState(true)
   const [theme, setTheme] = useState('#0ea5e9')
+  // 标题元素引用：连续点击 5 次触发挂载
+  const titleRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     // 1. 声明调试变量（兼容既有 need 模式）
@@ -74,11 +77,17 @@ export function App() {
     // 3. 默认隐藏、不挂载。测试人员按需开启：
     //    · 控制台输入 __enableDebugMate() 立即挂载
     //    · 或访问 ?debug=1 / 本地存 __debug_mate_on 自动挂载
+    //    · 或连续点击页面标题 5 次自动挂载
     //    挂载后，面板固定由右下角图标点击打开（不绑定快捷键）
     const disable = DevSettings.enableWhen({
       iconPosition: 'bottom-right',
       urlParam: 'debug',
       storageKey: '__debug_mate_on',
+      trigger: (doMount) => {
+        if (!titleRef.current)
+          return
+        return onQuintupleClick(titleRef.current, doMount)
+      },
     })
 
     return () => {
@@ -91,7 +100,7 @@ export function App() {
   return (
     <div className="playground" style={{ '--accent': theme } as React.CSSProperties}>
       <header className="playground__header">
-        <h1>Debug Mate · React Playground</h1>
+        <h1 ref={titleRef}>Debug Mate · React Playground</h1>
         <p>
           工具默认隐藏。控制台执行
           {' '}

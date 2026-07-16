@@ -10,7 +10,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@debug-mate/ui": "workspace:*",
+    "@debug-mate/client-ui": "workspace:*",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "reset-css": "^5.0.0"
